@@ -1,0 +1,26 @@
+{
+  "Comment": "Employee Onboarding Workflow",
+  "StartAt": "DocumentCollection",
+  "States": {
+    "DocumentCollection": {
+      "Type": "Task",
+      "Resource": "arn:aws:lambda:ap-south-1:xxxxxxxx:function:document_collection",
+      "Next": "ITProvisioning"
+    },
+    "ITProvisioning": {
+      "Type": "Task",
+      "Resource": "arn:aws:lambda:ap-south-1:xxxxxxxx:function:it_provisioning",
+      "Next": "PolicySignoff"
+    },
+    "PolicySignoff": {
+      "Type": "Task",
+      "Resource": "arn:aws:lambda:ap-south-1:xxxxxxxx:function:policy_signoff",
+      "Next": "ManagerIntro"
+    },
+    "ManagerIntro": {
+      "Type": "Task",
+      "Resource": "arn:aws:lambda:ap-south-1:xxxxxxxx:function:manager_intro",
+      "End": true
+    }
+  }
+}

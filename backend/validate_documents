@@ -1,0 +1,26 @@
+import json
+import boto3
+import os
+
+dynamodb = boto3.resource('dynamodb')
+
+def lambda_handler(event, context):
+    employee_id = event.get('employee_id')
+    email = event.get('email')
+    table = dynamodb.Table(os.environ.get('TABLE_NAME', 'EmployeeOnboarding'))
+    
+    response = table.get_item(Key={'employee_id': employee_id})
+    item = response.get('Item', {})
+    docs = item.get('documents', {})
+    
+    # Check if all required keys are uploaded
+    required_docs = ['id_proof', 'degree_certificate', 'offer_letter']
+    all_uploaded = all(docs.get(d) == 'uploaded' for d in required_docs)
+    
+    status = "COMPLETE" if all_uploaded else "INCOMPLETE"
+    
+    return {
+        "employee_id": employee_id,
+        "email": email,
+        "document_status": status
+    }

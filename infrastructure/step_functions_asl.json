@@ -1,0 +1,47 @@
+{
+  "Comment": "Smart Employee Onboarding Workflow Engine",
+  "StartAt": "Document Collection",
+  "States": {
+    "Document Collection": {
+      "Type": "Task",
+      "Resource": "arn:aws:lambda:ap-south-1:479952476036:function:validate_documents",
+      "Next": "Is Document Collection Complete?"
+    },
+    "Is Document Collection Complete?": {
+      "Type": "Choice",
+      "Choices": [
+        {
+          "Variable": "$.document_status",
+          "StringEquals": "COMPLETE",
+          "Next": "IT Provisioning"
+        }
+      ],
+      "Default": "Wait 24 Hours (Docs)"
+    },
+    "Wait 24 Hours (Docs)": {
+      "Type": "Wait",
+      "Seconds": 86400,
+      "Next": "Send Reminder (Docs)"
+    },
+    "Send Reminder (Docs)": {
+      "Type": "Task",
+      "Resource": "arn:aws:lambda:ap-south-1:479952476036:function:send_reminder",
+      "Next": "Document Collection"
+    },
+    "IT Provisioning": {
+      "Type": "Task",
+      "Resource": "arn:aws:lambda:ap-south-1:479952476036:function:provision_it",
+      "Next": "Policy Sign-off"
+    },
+    "Policy Sign-off": {
+      "Type": "Task",
+      "Resource": "arn:aws:lambda:ap-south-1:479952476036:function:policy_signoff",
+      "Next": "Manager Intro"
+    },
+    "Manager Intro": {
+      "Type": "Task",
+      "Resource": "arn:aws:lambda:ap-south-1:479952476036:function:manager_intro",
+      "End": true
+    }
+  }
+}
