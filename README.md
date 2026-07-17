@@ -287,8 +287,3 @@ AES256 Server-Side Encryption
 
 before any document interaction is permitted.
 
----
-
-# 🚀 Key AWS Services Used
-
-<Grid columns={{
